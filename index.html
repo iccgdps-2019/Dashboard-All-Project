@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project Dashboard - Detail PPR, SDM, MR & Hi-Lite Issue</title>
+    <style>
+        body, html {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background-color: #f8fafc;
+        }
+        iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <iframe id="app-frame" allow="clipboard-read; clipboard-write"></iframe>
+
+    <script>
+        // GANTI URL DI BAWAH INI DENGAN URL WEB APP GOOGLE APPS SCRIPT ANDA (/exec)
+        const GAS_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbwIPI0xdR_YCtsxj_24d1s4gVYQzLL5tOU0zeOy3ujToPCc1_zxMz5pqLJOFWSAoxW9jg/exec";
+
+        // Mengambil parameter URL dari link GitHub (misal: ?tab=mr&status=open) dan meneruskannya ke GAS
+        const currentParams = window.location.search;
+        const iframe = document.getElementById("app-frame");
+        iframe.src = GAS_WEB_APP_URL + currentParams;
+    </script>
+</body>
+</html>
